@@ -55,14 +55,18 @@ bed2:['Bedroom 2','11 ft × 16 ft 10 in, plus a desk area',[27.6,19.6],[20,12],[
 bed3:['Bedroom 3','11 ft × 16 ft 11 in, plus a desk area',[27.6,38.6],[31,28],[['dining','Dining',18.8,36.8]]],
 puja:['Puja room','8 ft 6 in × 10 ft 9 in, plus an entrance area',[33.0,51.6],[39,48.8],[['living','Living room',25.2,54],['terrace','Terrace',35.2,54]]],
 terrace:['Open terrace','12 ft 6 in × 13 ft',[32.8,63.2],[35,54],[['puja','Puja room',35,54],['living','Living room',27,57]]],
-entrance:['Entrance','Verandah and porch',[21.8,57.4],[25,54],[['living','Go upstairs',25,54],['garden','Garden',18,66],['passage','Side passage',34,50],['front','Street',34,72]]],
-garden:['Front garden','26 × 14 ft 6 in',[19.4,66.4],[8,60],[['entrance','Entrance',21,59],['front','Street',34,73]]],
+entrance:['Entrance','Verandah and porch',[21.8,57.4],[25,54],[['gdraw','Drawing room',13.7,56],['gdine','Lobby',24.9,54],['garden','Garden',18,66],['passage','Side passage',34,50],['front','Street',34,72]]],
+gdraw:['Drawing room','12 × 15 ft',[9.6,45.4],[6.6,54],[['gdine','Lobby',7,42],['entrance','Entrance',13.5,56]]],
+gdine:['Lobby and dining','17 ft 9 in × 10 ft 3 in',[13.8,37.9],[7,37],[['gdraw','Drawing room',7.5,43],['gkit','Kitchen',17,43],['gbed','Guest bedroom',19,37],['living','Go upstairs',25,44],['entrance','Entrance',22.4,41]]],
+gkit:['Ground kitchen','9 × 11 ft',[17.2,48.4],[21,50.4],[['gdine','Lobby',16.8,42.6]]],
+gbed:['Guest bedroom','11 × 13 ft',[26.8,36.6],[21,29],[['gdine','Lobby',18.6,37]]],
+garden:['Garden and swing','26 × 14 ft 6 in',[17.6,61.2],[20.0,67.2],[['entrance','Entrance',21,59],['front','Street',34,73]]],
 passage:['Side passage','Covered, with power and bike charging',[34.6,41.5],[35.3,29],[['entrance','Entrance',33.4,56],['shops','Storeroom, then back road',35.3,29]]],
 front:['The front','Seen from the street, facing east',[21,87],[20,60],[['entrance','Go in',34,73],['garden','Garden',14,70]]],
 shops:['Shops at the back','Seen from the main road, facing west',[19.5,-13],[19,7],[['shop','Shop 2',25,7],['passage','Through the storeroom',35.2,7]]],
 shop:['Inside a shop','11 ft × 16 ft 9 in',[26.6,17.6],[20,14],[['shops','Main road',24.8,7.5]]]};
 // Opening direction, in degrees right (+) or left (-) of the picture's centre
-const START={kitchen:-155,terrace:-30,garden:28,entrance:-22,master:12,bed2:18};
+const START={kitchen:-155,terrace:-30,entrance:-8,master:12,bed2:18};
 const $=i=>document.getElementById(i),app=$('app'),D=Math.PI/180;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Bearing seen from above, clockwise from west
@@ -91,7 +95,7 @@ async function go(n,from){if(!R[n])n='living';if(n===now)return;const r=R[n],pre
  }catch(e){if(id===turn)$('load').textContent='This room did not load. Check your connection and tap it again.';now=null}}
 function place(n){const r=R[n],head=bear(r[2],r[3]);lon=START[n]||0;lat=n==='front'||n==='shops'?4:-7;fov=cam.aspect<.8?88:78;
  for(const[to,label,x,y]of r[4]){const b=document.createElement('button');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';b.append(label);b.onclick=()=>set(to);$('marks').append(b);
-  const d=Math.hypot(x-r[2][0],y-r[2][1]);marks.push([b,(bear(r[2],[x,y])-head)*D,-Math.atan2(2.6,Math.max(d,5))])}}
+  const d=Math.hypot(x-r[2][0],y-r[2][1]);marks.push([b,(bear(r[2],[x,y])-head)*D,-Math.atan2(2.6,Math.max(d,8))])}}
 function set(n){if(location.hash==='#'+n)go(n);else location.hash=n}
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 for(const n in R){const b=document.createElement('button');b.dataset.n=n;const i=new Image();i.alt='';i.loading='lazy';i.src='thumb/'+n+'.jpg';b.append(i,R[n][0]);b.onclick=()=>set(n);$('rooms').append(b)}
