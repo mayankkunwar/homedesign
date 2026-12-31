@@ -47,20 +47,20 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:700;letter-spacing:-.3px}
 // Every stop: name, size, where the viewer stands [north, east] in feet, the point the picture is centred on, and the ways out.
 // A way out is [stop, label, north, east]: the marker is drawn towards that spot.
 const R={
-living:['Living room','22 ft 9 in × 15 ft 6 in',[17.4,50.6],[6,51],[['dining','Dining',16.2,42],['puja','Puja room',23.3,52.4],['terrace','Terrace',27,57.4],['entrance','Down the stairs',21.6,44.5]]],
+living:['Living room','22 ft 4 in × 14 ft 3 in to 16 ft 3 in',[17.0,50.6],[6,51],[['dining','Dining',16.2,42],['puja','Puja room',25.2,54],['terrace','Terrace',27,58],['entrance','Down the stairs',23.5,44.5]]],
 dining:['Dining','Under the skylight',[16.2,38.8],[8,32],[['kitchen','Kitchen',5,38.6],['living','Living room',16.2,47],['bed3','Bedroom 3',18.7,36.8],['bed2','Bedroom 2',18.7,23],['master','Master bedroom',12.8,23]]],
-kitchen:['Open kitchen','18 × 15 ft 6 in with dining',[4.7,38],[6,42],[['dining','Dining',14,38.6],['living','Living room',12.4,44]]],
-master:['Master bedroom','11 ft 6 in × 17 ft',[9.4,20.4],[2,12],[['dining','Dining',12.2,22.9]]],
-bed2:['Bedroom 2','11 ft 6 in × 17 ft, plus a desk area',[27.6,19.6],[20,12],[['dining','Dining',18.8,23]]],
-bed3:['Bedroom 3','11 ft 6 in × 17 ft 5 in, plus a desk area',[27.6,38.6],[31,28],[['dining','Dining',18.8,36.8]]],
-puja:['Puja room','8 ft 6 in × 10 ft 9 in, plus an entrance area',[27.6,50.8],[39,48.8],[['living','Living room',23.4,52.4],['terrace','Terrace',35.2,54]]],
+kitchen:['Open kitchen','17 ft 9 in × 15 ft 3 in with dining',[4.7,38],[6,42],[['dining','Dining',14,38.6],['living','Living room',12.4,44]]],
+master:['Master bedroom','11 ft × 16 ft 8 in',[9.4,20.4],[2,12],[['dining','Dining',12.2,22.9]]],
+bed2:['Bedroom 2','11 ft × 16 ft 10 in, plus a desk area',[27.6,19.6],[20,12],[['dining','Dining',18.8,23]]],
+bed3:['Bedroom 3','11 ft × 16 ft 11 in, plus a desk area',[27.6,38.6],[31,28],[['dining','Dining',18.8,36.8]]],
+puja:['Puja room','8 ft 6 in × 10 ft 9 in, plus an entrance area',[33.0,51.6],[39,48.8],[['living','Living room',25.2,54],['terrace','Terrace',35.2,54]]],
 terrace:['Open terrace','12 ft 6 in × 13 ft',[32.8,63.2],[35,54],[['puja','Puja room',35,54],['living','Living room',27,57]]],
 entrance:['Entrance','Verandah and porch',[21.8,57.4],[25,54],[['living','Go upstairs',25,54],['garden','Garden',18,66],['passage','Side passage',34,50],['front','Street',34,72]]],
 garden:['Front garden','26 × 14 ft 6 in',[19.4,66.4],[8,60],[['entrance','Entrance',21,59],['front','Street',34,73]]],
 passage:['Side passage','Covered, with power and bike charging',[34.6,41.5],[35.3,29],[['entrance','Entrance',33.4,56],['shops','Storeroom, then back road',35.3,29]]],
 front:['The front','Seen from the street, facing east',[21,87],[20,60],[['entrance','Go in',34,73],['garden','Garden',14,70]]],
 shops:['Shops at the back','Seen from the main road, facing west',[19.5,-13],[19,7],[['shop','Shop 2',25,7],['passage','Through the storeroom',35.2,7]]],
-shop:['Inside a shop','11 ft 6 in × 17 ft',[26.6,17.6],[20,14],[['shops','Main road',24.8,7.5]]]};
+shop:['Inside a shop','11 ft × 16 ft 9 in',[26.6,17.6],[20,14],[['shops','Main road',24.8,7.5]]]};
 // Opening direction, in degrees right (+) or left (-) of the picture's centre
 const START={kitchen:-155,terrace:-30,garden:28,entrance:-22,master:12,bed2:18};
 const $=i=>document.getElementById(i),app=$('app'),D=Math.PI/180;
